@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GreenNest
 
-## Getting Started
+A responsive GreenNest marketplace built with Next.js App Router, TypeScript, Tailwind CSS, and Prisma. Local development uses SQLite. Product and gardener images from the supplied prototype are served from `public/images/`.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies with `npm install`.
+2. Set `DATABASE_URL="file:./dev.db"` and a private `JWT_SECRET` in `.env`.
+3. Run `npx prisma migrate dev --name init` and `npx prisma db seed`.
+4. Start the app with `npm run dev`, then visit http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The SQLite database is stored at `prisma/dev.db`. The PostgreSQL production schema is maintained separately at `prisma/postgres/schema.prisma` so local development works without a hosted database.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Attach a hosted PostgreSQL database and use the separate production schema at `prisma/postgres/schema.prisma`. Set the Vercel Build Command to `npm run build:vercel`; it generates the PostgreSQL client, applies `prisma/postgres/migrations`, seeds the catalog, and builds Next.js.
 
-## Learn More
+Configure these Vercel environment variables for Production (and Preview if desired):
 
-To learn more about Next.js, take a look at the following resources:
+- `DATABASE_URL`: PostgreSQL connection string supplied by the database provider.
+- `JWT_SECRET`: a private random secret of at least 32 characters.
+- `ADMIN_PASSWORD`: a private initial admin password of at least 16 characters. Do not reuse a demo password.
+- `ADMIN_EMAIL`: optional; defaults to `admin@greennest.com`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Production seeding gives demo customer/vendor accounts random inaccessible passwords and hides the public demo-login buttons. The admin is initialized with `ADMIN_EMAIL` and `ADMIN_PASSWORD`; the password is not committed to the repository.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Local demo accounts
 
-## Deploy on Vercel
+All local demo accounts use `password123`. Do not use these credentials in production.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Role | Email |
+| --- | --- |
+| Customer | `customer@greennest.com` |
+| Vendor | `vendor@greennest.com` |
+| Admin | `admin@greennest.com` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Useful commands
+
+- `npm run build` - production build using the local SQLite Prisma client
+- `npm run lint` - ESLint
+- `npx prisma migrate dev --name init` - apply local schema migrations
+- `npx prisma db seed` - create or refresh local demo catalog and accounts
+- `npm run build:vercel` - migrate and build for Vercel using PostgreSQL
+
+The API uses HTTP-only JWT session cookies. Use a high-entropy `JWT_SECRET` before deploying.

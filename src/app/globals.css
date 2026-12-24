@@ -1,26 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: #d47a3e;
+  --color-success: #1f6e43;
+  --color-warning: #a36210;
+  --color-light-primary: #00434c;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #165b66;
+  --color-light-on-primary-container: #94d1dd;
+  --color-light-secondary: #4c6267;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #cfe7ec;
+  --color-light-on-secondary-container: #52686d;
+  --color-light-tertiary: #5b310e;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #774723;
+  --color-light-on-tertiary-container: #fbb88b;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f8f9fa;
+  --color-light-on-background: #191c1d;
+  --color-light-surface: #f8f9fa;
+  --color-light-surface-dim: #d8dadb;
+  --color-light-surface-bright: #f8f9fa;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f2f4f4;
+  --color-light-surface-container: #eceeef;
+  --color-light-surface-container-high: #e7e8e9;
+  --color-light-surface-container-highest: #e1e3e3;
+  --color-light-on-surface: #191c1d;
+  --color-light-surface-variant: #dbe4e6;
+  --color-light-on-surface-variant: #40484a;
+  --color-light-outline: #70797b;
+  --color-light-outline-variant: #bfc8ca;
+  --color-light-inverse-surface: #2e3132;
+  --color-light-inverse-on-surface: #eff1f1;
+  --color-light-inverse-primary: #93d0dd;
+  --color-dark-primary: #93d0dd;
+  --color-dark-on-primary: #00363e;
+  --color-dark-primary-container: #165b66;
+  --color-dark-on-primary-container: #94d1dd;
+  --color-dark-secondary: #b3cbd0;
+  --color-dark-on-secondary: #1e3438;
+  --color-dark-secondary-container: #374d51;
+  --color-dark-on-secondary-container: #a5bcc2;
+  --color-dark-tertiary: #fbb88b;
+  --color-dark-on-tertiary: #4e2604;
+  --color-dark-tertiary-container: #774723;
+  --color-dark-on-tertiary-container: #fbb88b;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000a;
+  --color-dark-on-error-container: #ffdad6;
+  --color-dark-background: #111415;
+  --color-dark-on-background: #e1e3e3;
+  --color-dark-surface: #111415;
+  --color-dark-surface-dim: #111415;
+  --color-dark-surface-bright: #373a3a;
+  --color-dark-surface-container-lowest: #0c0f0f;
+  --color-dark-surface-container-low: #191c1d;
+  --color-dark-surface-container: #1d2021;
+  --color-dark-surface-container-high: #272a2b;
+  --color-dark-surface-container-highest: #323536;
+  --color-dark-on-surface: #e1e3e3;
+  --color-dark-surface-variant: #40484a;
+  --color-dark-on-surface-variant: #bfc8ca;
+  --color-dark-outline: #899294;
+  --color-dark-outline-variant: #40484a;
+  --color-dark-inverse-surface: #e1e3e3;
+  --color-dark-inverse-on-surface: #2e3132;
+  --color-dark-inverse-primary: #266772;
+  --color-primary: #00434c;
+  --color-primary-container: #165b66;
+  --color-secondary: #4c6267;
+  --color-secondary-container: #cfe7ec;
+  --color-tertiary: #5b310e;
+  --color-error: #ba1a1a;
+  --color-background: #f8f9fa;
+  --color-surface: #f8f9fa;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f2f4f4;
+  --color-surface-container: #eceeef;
+  --color-surface-high: #e7e8e9;
+  --color-on-surface: #191c1d;
+  --color-on-surface-variant: #40484a;
+  --color-outline: #70797b;
+  --color-outline-variant: #bfc8ca;
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Outfit", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+  --font-title: "Hanken Grotesk", sans-serif;
+  --font-label: "Hanken Grotesk", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 32px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 34px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 28px;
+  --text-headline-lg-mobile--letter-spacing: -0.2px;
+  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 24px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-body-sm--letter-spacing: 0.1px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  --background: #f8f9fa;
+  --foreground: #191c1d;
 }
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Hanken Grotesk", Arial, sans-serif;
 }
+h1, h2, h3, h4 { font-family: "Outfit", sans-serif; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { color: #fff; background: #165b66; }
+.mono { font-family: "Geist Mono", monospace; font-variant-numeric: tabular-nums; }
+.card { border: 1px solid #bfc8ca; border-radius: 16px; background: #fff; box-shadow: 0 2px 8px rgba(0, 67, 76, .05); }
+.input { width: 100%; border: 1px solid #bfc8ca; border-radius: 12px; background: #fff; padding: 12px 14px; outline: none; }
+.input:focus { border-color: #00434c; box-shadow: 0 0 0 3px rgba(0, 67, 76, .12); }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9999px; background: #00434c; color: white; padding: 11px 20px; font-weight: 600; transition: background .12s ease-out, transform .12s ease-out; }
+.btn-primary:hover { background: #165b66; }
+.btn-primary:active { transform: scale(.98); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #bfc8ca; border-radius: 9999px; background: white; color: #00434c; padding: 9px 16px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

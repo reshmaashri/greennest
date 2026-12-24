@@ -1,0 +1,159 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProductCategory {
+  INDOOR
+  OUTDOOR
+  SEEDS
+  POTS
+  TOOLS
+}
+
+enum DeliveryType {
+  DELIVERY
+  PICKUP
+}
+
+enum OrderStatus {
+  PLACED
+  PACKED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id                String           @id @default(cuid())
+  name              String
+  email             String           @unique
+  passwordHash      String
+  role              Role             @default(CUSTOMER)
+  address           String           @default("")
+  city              String           @default("")
+  notificationPrefs String           @default("{}")
+  createdAt         DateTime         @default(now())
+  nursery           Nursery?
+  gardener          Gardener?
+  orders            Order[]
+  bookings          ServiceBooking[]
+  reviews           Review[]
+}
+
+model Nursery {
+  id             String             @id @default(cuid())
+  ownerId        String             @unique
+  name           String
+  city           String
+  licenseId      String
+  verifiedStatus VerificationStatus @default(PENDING)
+  owner          User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  products       Product[]
+}
+
+model Gardener {
+  id             String             @id @default(cuid())
+  userId         String             @unique
+  name           String
+  bio            String
+  specialties    String             @default("[]")
+  hourlyRate     Float
+  rating         Float              @default(0)
+  reviewCount    Int                @default(0)
+  verifiedStatus VerificationStatus @default(PENDING)
+  imageUrl       String             @default("")
+  availableSlots String             @default("[]")
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookings       ServiceBooking[]
+  reviews        Review[]
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  nurseryId   String
+  name        String
+  category    ProductCategory
+  price       Float
+  stockQty    Int             @default(0)
+  careGuide   String          @default("{}")
+  imageUrl    String          @default("")
+  featured    Boolean         @default(false)
+  description String          @default("")
+  nursery     Nursery         @relation(fields: [nurseryId], references: [id], onDelete: Cascade)
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id           String       @id @default(cuid())
+  userId       String
+  deliveryType DeliveryType
+  address      String
+  totalAmount  Float
+  status       OrderStatus  @default(PLACED)
+  createdAt    DateTime     @default(now())
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  quantity  Int
+  unitPrice Float
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, productId])
+}
+
+model ServiceBooking {
+  id          String        @id @default(cuid())
+  userId      String
+  gardenerId  String
+  serviceType String
+  scheduledAt DateTime
+  hourlyRate  Float
+  address     String
+  notes       String        @default("")
+  status      BookingStatus @default(REQUESTED)
+  createdAt   DateTime      @default(now())
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gardener    Gardener      @relation(fields: [gardenerId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  userId     String
+  gardenerId String
+  rating     Int
+  comment    String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gardener   Gardener @relation(fields: [gardenerId], references: [id], onDelete: Cascade)
+}
