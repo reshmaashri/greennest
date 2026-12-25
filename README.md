@@ -1,6 +1,6 @@
 # GreenNest
 
-A responsive GreenNest marketplace built with Next.js App Router, TypeScript, Tailwind CSS, and Prisma. Local development uses SQLite. Product and gardener images from the supplied prototype are served from `public/images/`.
+A responsive GreenNest marketplace built with Next.js App Router, TypeScript, Tailwind CSS, and Prisma. Local development uses SQLite. The seeded catalog includes 22 demo products across indoor plants, outdoor plants, seeds, pots, and tools. Product photos are bundled locally in `public/images/`, including additional Unsplash images for the expanded catalog.
 
 ## Local development
 

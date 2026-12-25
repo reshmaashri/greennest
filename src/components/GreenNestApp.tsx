@@ -49,6 +49,14 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
 
 const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
 const categories = ["ALL", "INDOOR", "OUTDOOR", "SEEDS", "POTS", "TOOLS"];
+const categoryTiles = [
+  { value: "ALL", title: "All the good things", imageUrl: "/images/greennest_marketplace/image_1.png" },
+  { value: "INDOOR", title: "Indoor plants", imageUrl: "/images/catalog/sunlit-plant.webp" },
+  { value: "OUTDOOR", title: "Outdoor garden", imageUrl: "/images/catalog/raised-garden.webp" },
+  { value: "SEEDS", title: "Seeds to sow", imageUrl: "/images/catalog/seedlings.webp" },
+  { value: "POTS", title: "Pots & planters", imageUrl: "/images/catalog/mini-potted-succulent.webp" },
+  { value: "TOOLS", title: "Garden tools", imageUrl: "/images/catalog/potting-soil-scoop.webp" },
+];
 const vendorSlotOptions = Array.from({ length: 7 }, (_, index) => {
   const date = new Date();
   date.setDate(date.getDate() + index + 1);
@@ -242,7 +250,7 @@ export function GreenNestApp({ mode, id }: { mode: Mode; id?: string }) {
     const visibleProducts = category === "ALL" ? products : products.filter((p) => p.category === category);
     return <div className="space-y-12">
       <section className="relative overflow-hidden rounded-[24px] bg-primary px-6 py-10 text-white md:px-12 md:py-14">
-        <div className="relative z-10 max-w-2xl">
+        <div className="relative z-10 max-w-2xl md:max-w-[58%]">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[.16em] text-[#94D1DD]">A little more green, every day</p>
           <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl">Find your next favorite plant.</h1>
           <p className="mt-4 max-w-xl text-base leading-7 text-white/80">Shop from neighborhood nurseries and get a hand from gardeners who know your corner of the world.</p>
@@ -252,10 +260,51 @@ export function GreenNestApp({ mode, id }: { mode: Mode; id?: string }) {
             <button className="btn-primary shrink-0 px-5 py-2.5 text-sm">Search</button>
           </form>
         </div>
-        <div aria-hidden className="absolute -right-20 -top-24 hidden size-[410px] rounded-full border-[70px] border-white/5 md:block" />
+        <div aria-hidden className="absolute right-8 top-1/2 hidden -translate-y-1/2 md:block">
+          <div className="relative size-64 rotate-2 overflow-hidden rounded-[30px] border-4 border-white/20 shadow-2xl lg:size-72">
+            <Image src="/images/catalog/rose-garden.webp" alt="" fill sizes="(max-width: 1024px) 256px, 288px" className="object-cover" />
+          </div>
+          <div className="absolute -bottom-4 -left-8 rounded-2xl border border-white/30 bg-white/95 px-4 py-3 text-primary shadow-lg">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-secondary">A little greener</p>
+            <p className="font-display text-sm font-bold">Starts right here</p>
+          </div>
+        </div>
+      </section>
+      <section aria-label="Shop by category">
+        <div className="mb-5">
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent">Find your kind of green</p>
+          <h2 className="mt-1 font-display text-2xl font-semibold">Browse by collection</h2>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {categoryTiles.map((tile) => {
+            const count = tile.value === "ALL" ? products.length : products.filter((product) => product.category === tile.value).length;
+            return (
+              <button
+                key={tile.value}
+                type="button"
+                onClick={() => setCategory(tile.value)}
+                className="group relative aspect-[1.25] overflow-hidden rounded-2xl text-left shadow-sm ring-1 ring-black/5"
+                aria-label={`${tile.title}, ${count} products`}
+              >
+                <Image
+                  src={tile.imageUrl}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 48vw, (max-width: 1024px) 31vw, 16vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-110"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <span className="absolute inset-x-3 bottom-3 text-white">
+                  <span className="block font-display text-sm font-semibold leading-tight sm:text-base">{tile.title}</span>
+                  <span className="mt-1 block text-xs text-white/80">{count} {count === 1 ? "find" : "finds"}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </section>
       <section>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-semibold uppercase tracking-widest text-accent">Picked for your home</p><h2 className="mt-1 font-display text-2xl font-semibold">Plants & supplies</h2></div><Link href="/orders" className="text-sm font-semibold text-primary">Your orders <ArrowRight className="ml-1 inline" size={15} /></Link></div>
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3"><div><p className="text-sm font-semibold uppercase tracking-widest text-accent">Picked for your home</p><h2 className="mt-1 font-display text-2xl font-semibold">Plants & supplies</h2><p className="mt-1 text-sm text-on-surface-variant">{visibleProducts.length} locally loved finds, ready to grow.</p></div><Link href="/orders" className="text-sm font-semibold text-primary">Your orders <ArrowRight className="ml-1 inline" size={15} /></Link></div>
         <div className="mb-5 flex gap-2 overflow-x-auto pb-2">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${category === item ? "bg-primary text-white" : "border border-outline-variant bg-white text-secondary hover:bg-surface-low"}`}>{item === "ALL" ? "Everything" : item[0] + item.slice(1).toLowerCase()}</button>)}</div>
         {visibleProducts.length ? <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{visibleProducts.map(productCard)}</div> : <p className="card p-8 text-center text-on-surface-variant">No plants in this category just yet. Try another filter.</p>}
       </section>
